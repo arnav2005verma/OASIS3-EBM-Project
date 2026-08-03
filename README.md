@@ -43,6 +43,10 @@ In both panels, average stage rises monotonically from cognitively normal → im
 
 The MRI + amyloid panel's non-CN sample (n=80) falls below this project's own confirmatory threshold and is treated as exploratory (see `docs/cohort_size_warning.md`).
 
+Both panels were fitted independently, and the pattern replicates across them: stage rises monotonically with diagnosis, predicts the *rate* of subsequent decline, and predicts diagnostic odds in each. The MRI-only association also survives four sensitivity analyses — restricting to cognitively normal participants, to those over 70, and splitting by APOE ε4 status (the association is stronger in ε4 carriers, ρ = −0.34, than non-carriers, ρ = −0.24).
+
+The pipeline is ~6,400 lines across six stages, with unit tests (`tests/test_data_prep.py`) on the two steps most likely to fail silently: diagnosis derivation from raw clinical flags, and the biomarker z-score sign convention that every downstream result depends on.
+
 ![Estimated event sequence, MRI-only panel](results/figures/fig02_event_sequence_mri_only.png)
 
 ![Baseline stage predicts subsequent cognitive decline, both panels](results/figures/fig05_combined_forest_plot.png)
